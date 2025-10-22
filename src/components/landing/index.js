@@ -1,0 +1,9 @@
+export { default as Header } from './Header';
+export { default as HeroSection } from './HeroSection';
+export { default as MainContentSection } from './MainContentSection';
+export { default as SecondCTASection } from './SecondCTASection';
+export { default as VideoTutorialsSection } from './VideoTutorialsSection';
+export { default as FeaturesSection } from './FeaturesSection';
+export { default as TestimonialsSection } from './TestimonialsSection';
+export { default as NewsletterSection } from './NewsletterSection';
+export { default as Footer } from './Footer';

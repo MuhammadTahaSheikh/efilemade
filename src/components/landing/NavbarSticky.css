@@ -1,0 +1,95 @@
+/* Root header that becomes fixed & white on scroll */
+.navroot {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  color: #2a2a2a;
+  width: 100%;
+  backdrop-filter: saturate(120%);
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+
+/* at top: transparent bar over hero; looks like a faint divider line */
+.navroot:not(.navroot--scrolled) {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+}
+
+/* after scrolling: solid white with soft shadow (like screenshot 2) */
+.navroot--scrolled {
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* thin call strip */
+.navroot__topline {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 22px;
+  font-size: 14px;
+  color: #444;
+  background: rgba(255,255,255,0.85);
+}
+
+/* main bar */
+.navroot__bar {
+  height: 68px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 0 22px;
+}
+
+/* logo */
+.navroot__brand img {
+  height: 44px;
+  width: auto;
+  display: block;
+  filter: none;
+}
+
+/* links row */
+.navroot__links {
+  display: flex;
+  gap: 28px;
+  justify-content: flex-start;
+  align-items: center;
+  font-family: "Lato","Helvetica Neue",Arial,sans-serif;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.navroot__links a {
+  color: #7a7a7a;
+  text-decoration: none;
+  font-size: 18px;
+  padding: 6px 2px;
+  border-radius: 4px;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.navroot__links a:hover {
+  color: #111;
+}
+
+/* when scrolled we keep link color dark on white */
+.navroot--scrolled .navroot__links a {
+  color: #6b6b6b;
+}
+.navroot--scrolled .navroot__links a:hover {
+  color: #111;
+}
+
+/* responsive */
+@media (max-width: 980px) {
+  .navroot__topline { justify-content: center; }
+  .navroot__links { gap: 18px; font-size: 16px; }
+}
+@media (max-width: 720px) {
+  .navroot__bar { grid-template-columns: 1fr; gap: 8px; height: auto; padding: 8px 16px 12px; }
+  .navroot__brand img { height: 38px; }
+  .navroot__links { flex-wrap: wrap; gap: 14px; }
+}

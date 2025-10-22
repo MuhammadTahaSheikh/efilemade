@@ -1,0 +1,260 @@
+/* Sign In Page Styles */
+.signin-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.signin-container {
+  width: 100%;
+  max-width: 450px;
+}
+
+.signin-paper {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 16px !important;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Header */
+.signin-header {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+.back-button {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  padding: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transform: translateX(-2px);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-circle {
+  width: 40px;
+  height: 40px;
+  background-color: #3498db;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-document {
+  color: white;
+  font-size: 20px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo-main {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 24px !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+.logo-sub {
+  color: #3498db !important;
+  font-weight: 400 !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+/* Form */
+.signin-form {
+  padding: 40px;
+}
+
+.signin-title {
+  color: #2c3e50 !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  margin-bottom: 8px !important;
+  font-size: 2rem !important;
+}
+
+.signin-subtitle {
+  color: #7f8c8d !important;
+  text-align: center !important;
+  margin-bottom: 32px !important;
+  font-size: 1rem !important;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-field {
+  margin-bottom: 16px !important;
+}
+
+.form-field .MuiOutlinedInput-root {
+  border-radius: 8px !important;
+  background-color: #f8f9fa !important;
+  transition: all 0.2s ease !important;
+}
+
+.form-field .MuiOutlinedInput-root:hover {
+  background-color: #e9ecef !important;
+}
+
+.form-field .MuiOutlinedInput-root.Mui-focused {
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2) !important;
+}
+
+.form-field .MuiInputLabel-root {
+  color: #6c757d !important;
+  font-weight: 500 !important;
+}
+
+.form-field .MuiInputLabel-root.Mui-focused {
+  color: #3498db !important;
+}
+
+.input-icon {
+  color: #6c757d !important;
+  margin-right: 8px !important;
+}
+
+.signin-button {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+  color: #ffffff !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  padding: 12px !important;
+  border-radius: 8px !important;
+  text-transform: none !important;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3) !important;
+  transition: all 0.3s ease !important;
+  margin-top: 8px !important;
+}
+
+.signin-button:hover {
+  background: linear-gradient(135deg, #2980b9 0%, #1f5f8b 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4) !important;
+}
+
+.signin-button:active {
+  transform: translateY(0) !important;
+}
+
+/* Footer */
+.signin-footer {
+  margin-top: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.forgot-password {
+  color: #6c757d !important;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+  color: #3498db !important;
+}
+
+.signup-link {
+  color: #6c757d !important;
+}
+
+.link {
+  color: #3498db !important;
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: #2980b9 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .signin-page {
+    padding: 10px;
+  }
+  
+  .signin-form {
+    padding: 24px;
+  }
+  
+  .signin-title {
+    font-size: 1.5rem !important;
+  }
+  
+  .signin-header {
+    padding: 16px;
+  }
+  
+  .logo-main {
+    font-size: 20px !important;
+  }
+  
+  .logo-sub {
+    font-size: 12px !important;
+  }
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.signin-paper {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Error States */
+.form-field .MuiOutlinedInput-root.Mui-error {
+  background-color: #fff5f5 !important;
+  border-color: #e53e3e !important;
+}
+
+.form-field .MuiFormHelperText-root.Mui-error {
+  color: #e53e3e !important;
+  font-weight: 500 !important;
+}

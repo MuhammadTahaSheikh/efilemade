@@ -1,24 +1,125 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import { Box, Grid } from '@mui/material';
+import { 
+  TopBar, 
+  MenuBar, 
+  LeftColumn, 
+  ProcessQueueSection, 
+  BottomSection,
+  DetectedSplitModal,
+  LandingPage,
+  SignIn
+} from './components';
 import './App.css';
 
 function App() {
+  const [currentView, setCurrentView] = useState('landing'); // 'landing', 'signin', 'app'
+  const [user, setUser] = useState(null);
+  const [selectedEfiling, setSelectedEfiling] = useState('Pierre A Louis');
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [processQueue, setProcessQueue] = useState([
+    { id: 1, name: 'PETITION FOR DEC RELIEF.pdf', type: 'application/pdf', size: 245760 }
+  ]);
+  const [detectedSplitModalOpen, setDetectedSplitModalOpen] = useState(false);
+
+  const efilingList = ['Pierre A Louis'];
+
+  const handleFilesAdded = (files) => {
+    setProcessQueue(prev => [...prev, ...files]);
+  };
+
+  const handleRemoveFile = (fileToRemove) => {
+    setProcessQueue(prev => prev.filter(file => file !== fileToRemove));
+    if (selectedFile === fileToRemove) {
+      setSelectedFile(null);
+    }
+  };
+
+  const handleEFileClick = (file) => {
+    setSelectedFile(file);
+    setDetectedSplitModalOpen(true);
+  };
+
+  const handleSplitOptionSelect = (option) => {
+    console.log(`Selected option: ${option} for file:`, selectedFile);
+    // Here you would implement the actual logic for each option
+    alert(`You selected: ${option} for file: ${typeof selectedFile === 'string' ? selectedFile : selectedFile.name}`);
+  };
+
+  const handleGoToSignIn = () => {
+    setCurrentView('signin');
+  };
+
+  const handleSignIn = (userData) => {
+    setUser(userData);
+    setCurrentView('app');
+  };
+
+  const handleBackToLanding = () => {
+    setCurrentView('landing');
+  };
+
+  const handleSignOut = () => {
+    setUser(null);
+    setCurrentView('landing');
+  };
+
+  // Render different views based on current state
+  if (currentView === 'landing') {
+    return <LandingPage onEnterApp={handleGoToSignIn} />;
+  }
+
+  if (currentView === 'signin') {
+    return <SignIn onSignIn={handleSignIn} onBackToLanding={handleBackToLanding} />;
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Box className="app-container">
+      {/* Top Bar */}
+      <TopBar user={user} onSignOut={handleSignOut} />
+
+      {/* Menu Bar */}
+      <MenuBar />
+
+      {/* Main Content Area */}
+      <Box className="main-content">
+        <Grid container spacing={2} className="content-grid">
+          {/* Left Column */}
+          <Grid item xs={4}>
+            <LeftColumn 
+              selectedEfiling={selectedEfiling}
+              setSelectedEfiling={setSelectedEfiling}
+              efilingList={efilingList}
+              onEFileClick={handleEFileClick}
+              selectedFile={selectedFile}
+            />
+          </Grid>
+
+          {/* Right Column */}
+          <Grid item xs={8}>
+            <ProcessQueueSection 
+              selectedFile={selectedFile}
+              setSelectedFile={setSelectedFile}
+              processQueue={processQueue}
+            />
+          </Grid>
+        </Grid>
+      </Box>
+
+      {/* Bottom Section */}
+      <BottomSection 
+        onFilesAdded={handleFilesAdded}
+        processQueue={processQueue}
+      />
+
+      {/* Detected Split Modal */}
+      <DetectedSplitModal
+        open={detectedSplitModalOpen}
+        onClose={() => setDetectedSplitModalOpen(false)}
+        onSelectOption={handleSplitOptionSelect}
+        selectedFile={selectedFile}
+      />
+    </Box>
   );
 }
 

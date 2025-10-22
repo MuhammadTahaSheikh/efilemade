@@ -1,0 +1,161 @@
+/* container */
+.hero-exact {
+  position: relative;
+  width: 100%;
+  background-size: cover;
+  background-position: center 50%;
+  background-attachment: fixed;
+  overflow: hidden;
+  color: #fff;
+  font-family: "Lato","Helvetica Neue",Arial,sans-serif;
+}
+
+
+/* adjust spacing between lines for the three-line look */
+.hero-exact__title {
+  margin: 0 0 18px 0;
+  font-weight: 300;
+  font-size: 64px;
+  line-height: 1.1; /* tighter for multi-line layout */
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* bold emphasis for eFile + REPORTING */
+.hero-exact__title strong {
+  font-weight: 800;
+}
+
+/* layout row = text left + CTA right */
+.hero-exact__inner {
+  position: relative;
+  max-width: 1300px;      /* same wide feel as the site */
+  margin: 0 auto;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  padding: 24px 32px;
+  z-index: 2;
+}
+
+/* logo like reference (top-left) */
+.hero-exact__logo {
+  position: absolute;
+  top: 22px;
+  left: 32px;
+  width: 190px;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* headline */
+.hero-exact__copy {
+  align-self: center;
+  text-align: left;
+  max-width: 900px;
+}
+
+.hero-exact__title {
+  margin: 0 0 18px 0;
+  font-weight: 400 !important;                 /* thin look like the screenshot */
+  font-size: 48px;                  /* desktop size from screenshot */
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+.hero-exact__title strong { font-weight: 800; }
+
+/* slider tick and underline */
+.hero-exact__sliderline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+.hero-exact__slidertick {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 999px;
+  display: inline-block;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+}
+.hero-exact__sliderbar {
+  display: inline-block;
+  height: 3px;
+  width: 330px;
+  background: rgba(255,255,255,0.6);
+}
+
+/* CTA panel on the right */
+.hero-exact__cta {
+  align-self: center;
+  justify-self: end;
+}
+.hero-exact__button {
+  appearance: none;
+  border: none;
+  border-radius: 6px;
+  background: #6c849b;             /* steel blue */
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 18px 28px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+  transition: filter 140ms ease, transform 140ms ease;
+}
+.hero-exact__button:hover { filter: brightness(1.05); }
+.hero-exact__button:active { transform: translateY(1px); }
+.hero-exact__star { margin-right: 12px; font-size: 22px; }
+
+/* scroll down chevron — outlined stroke style */
+.hero-exact__scrolldown {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  width: 40px;
+  height: 40px;
+  transform: translateX(-50%);
+  text-decoration: none;
+  z-index: 100;
+  animation: avia_fade_move_down 2s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+.hero-exact__scrolldown::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-right: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+  box-sizing: border-box;
+}
+@keyframes avia_fade_move_down {
+  0%   { transform: translateX(-50%) translateY(-11.25px); opacity: 0.74; }
+  50%  { transform: translateX(-50%) translateY(0px);     opacity: 1;    }
+  100% { transform: translateX(-50%) translateY(-11.25px); opacity: 0.74; }
+}
+
+/* responsiveness */
+@media (max-width: 1200px) {
+  .hero-exact__title { font-size: 54px; }
+}
+@media (max-width: 992px) {
+  .hero-exact { background-attachment: scroll; } /* iOS fix */
+  .hero-exact__inner { grid-template-columns: 1fr; gap: 24px; }
+  .hero-exact__cta { justify-self: start; }
+  .hero-exact__title { font-size: 40px; }
+  .hero-exact__sliderbar { width: 220px; }
+}
+@media (max-width: 600px) {
+  .hero-exact__logo { width: 150px; top: 16px; left: 16px; }
+  .hero-exact__title { font-size: 32px; }
+}

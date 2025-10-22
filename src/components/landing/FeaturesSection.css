@@ -1,0 +1,66 @@
+/* Features Section Styles */
+.features-section {
+  background-color: #f8f9fa;
+  padding: 80px 0;
+}
+
+.features-container {
+  text-align: center;
+}
+
+.section-title {
+  color: #2c3e50 !important;
+  font-size: 2.5rem !important;
+  font-weight: 700 !important;
+  margin: 0 0 60px 0 !important;
+  line-height: 1.2 !important;
+}
+
+.features-grid {
+  margin-top: 40px;
+}
+
+.feature-card {
+  height: 100%;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+  transition: all 0.3s ease !important;
+  background: #ffffff !important;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12) !important;
+}
+
+.feature-card-content {
+  padding: 30px !important;
+  text-align: center;
+}
+
+.feature-title {
+  color: #2c3e50 !important;
+  font-size: 1.3rem !important;
+  font-weight: 700 !important;
+  margin: 0 0 15px 0 !important;
+}
+
+.feature-description {
+  color: #7f8c8d !important;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.8rem !important;
+  }
+}
