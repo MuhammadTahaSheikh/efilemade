@@ -1,0 +1,93 @@
+/* overall header: sticky and white like the reference */
+.efme-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    box-shadow: none;
+    font-family: "Open Sans", Arial, sans-serif;
+  }
+  
+  /* 1) the thin gray strip on top with right-aligned text */
+  .efme-callstrip {
+    background: #f3f3f3;              /* very light gray */
+    color: #8f8f8f;                    /* muted gray text */
+    font-size: 13px;
+    line-height: 28px;                 /* slim bar */
+    text-align: right;
+    padding: 0 28px;
+    border-bottom: 1px solid #e7e7e7;  /* hairline under strip */
+  }
+  
+  /* 2) main nav row: logo left, links right */
+  .efme-navwrap {
+    max-width: 1200px;                 /* same visual width as screenshot */
+    margin: 0 auto;
+    padding: 40px 28px;                /* white space top/btm/left/right */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: #fff;
+  }
+  
+  /* logo sizing to match screenshot proportions */
+  .efme-brand img {
+    height: 68px;                      /* large logo */
+    width: auto;
+    display: block;
+  }
+  
+  /* link row on the right */
+  .efme-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;                          /* spacing exactly like reference */
+  }
+  
+  /* base link style: gray, medium weight */
+  .efme-links a {
+    text-decoration: none;
+    color: #a3a3a3;                     /* light gray like the image */
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0;
+    transition: color .15s ease;
+  }
+  
+  /* active link (About Us): darker & slightly bolder */
+  .efme-links a.is-active {
+    color: #101010;                     /* nearly black */
+    font-weight: 700;
+  }
+  
+  /* hover/focus darkens like the site */
+  .efme-links a:hover,
+  .efme-links a:focus {
+    color: #1d1d1d;
+  }
+  
+  /* 3) steel-blue bar under the navbar */
+  .efme-bottombar {
+    height: 10px;                       /* thickness in the screenshot */
+    background: #6f8799;                /* steel-blue tone */
+  }
+  
+  /* responsive touch-ups (keeps look without changing layout) */
+  @media (max-width: 1100px) {
+    .efme-links { gap: 28px; }
+    .efme-brand img { height: 60px; }
+  }
+  
+  @media (max-width: 900px) {
+    .efme-navwrap { flex-wrap: wrap; row-gap: 10px; }
+    .efme-links { margin-left: auto; gap: 22px; }
+    .efme-links a { font-size: 18px; }
+  }
+  
+  @media (max-width: 640px) {
+    .efme-callstrip { font-size: 12px; padding: 0 16px; }
+    .efme-navwrap { padding: 14px 16px; }
+    .efme-links { column-gap: 16px; row-gap: 10px; flex-wrap: wrap; }
+  }
+  

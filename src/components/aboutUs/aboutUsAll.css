@@ -1,0 +1,55 @@
+.aboutus-wrapper {
+    font-family: "Open Sans", Arial, sans-serif;
+    color: #333;
+    line-height: 1.6;
+  }
+  
+  .aboutus-hero {
+    background-color: #6c8297;
+    color: white;
+    text-align: center;
+    padding: 80px 20px 70px;
+    position: relative;
+  }
+  
+  .aboutus-hero h1 {
+    font-size: 48px;
+    letter-spacing: 1px;
+    margin: 0;
+    font-weight: 600;
+  }
+  
+  .aboutus-arrow {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-top: 25px solid #6c8297;
+  }
+  
+  .aboutus-content {
+    /* background-color: white; */
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .aboutus-content h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 25px;
+  }
+  
+  .aboutus-content p {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 20px;
+    text-align: left;
+    max-width: 950px;
+  }
+  

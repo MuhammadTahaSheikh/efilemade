@@ -1,0 +1,117 @@
+/* base */
+.aboutall {
+  font-family: "Open Sans", Arial, sans-serif;
+  color: #1b1b1b;
+  background: #fff;
+}
+
+/* banner */
+.aboutall-hero {
+  position: relative;
+  background: #6f8799; /* steel blue */
+  text-align: center;
+  padding: 88px 16px 84px;
+}
+.aboutall-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: .5px;
+  font-size: 62px; /* large like reference */
+  line-height: 1.1;
+}
+/* diamond notch centered under banner */
+.aboutall-notch {
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  width: 28px;
+  height: 28px;
+  background: #6f8799;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* content grid */
+.aboutall-grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 86px 36px 78px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 48px;
+}
+
+/* headings inside columns */
+.col h2 {
+  text-align: center;
+  margin: 0 0 26px;
+  font-size: 48px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* short black accent line */
+.short-line {
+  display: block;
+  width: 58px;
+  height: 3px;
+  background: #111;
+  margin: 0 auto 48px;
+}
+.short-line.bottom {
+  margin: 54px auto 0;
+}
+
+/* faint long rule below right H2 */
+.thin-rule {
+  height: 1px;
+  background: #e8e8e8;
+  margin: 0 0 34px;
+}
+
+/* text blocks */
+.block h3 {
+  font-size: 22px;
+  margin: 0 0 14px;
+  font-weight: 700;
+  color: #2b2b2b;
+}
+.block p {
+  margin: 10px 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #5a5a5a;
+}
+.block a {
+  color: #537392;
+  text-decoration: none;
+}
+.block a:hover,
+.block a:focus {
+  text-decoration: underline;
+}
+
+/* subtle inner padding to mimic screenshot spacing */
+.col.left { padding-right: 24px; }
+.col.right { padding-left: 24px; }
+
+/* bottom steel-blue strip */
+.aboutall-bottombar {
+  height: 10px;
+  background: #6f8799;
+}
+
+/* responsiveness without changing look */
+@media (max-width: 1100px) {
+  .aboutall-hero h1 { font-size: 54px; }
+  .aboutall-grid { column-gap: 36px; }
+}
+@media (max-width: 900px) {
+  .aboutall-hero { padding: 70px 16px 66px; }
+  .aboutall-hero h1 { font-size: 44px; }
+  .aboutall-grid {
+    grid-template-columns: 1fr;
+    padding: 70px 22px 60px;
+  }
+  .col.left, .col.right { padding: 0; }
+}

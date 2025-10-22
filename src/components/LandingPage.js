@@ -11,6 +11,7 @@ import {
   Footer,
   Header
 } from './landing';
+import { Contact } from './index';
 
 const LandingPage = ({ onEnterApp }) => {
   return (
@@ -23,6 +24,7 @@ const LandingPage = ({ onEnterApp }) => {
       <FeaturesSection />
       <TestimonialsSection />
       <NewsletterSection />
+      {/* <Contact /> */}
       <Footer />
     </Box>
   );

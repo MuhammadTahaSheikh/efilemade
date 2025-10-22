@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./NavbarWithTopStrip.css";
 
 const Header = () => {
@@ -25,16 +26,16 @@ const Header = () => {
 
       {/* Main nav bar (below strip) */}
       <div className={`efme-bar ${scrolled ? "efme-bar--scrolled" : ""}`}>
-        <a className="efme-logo" href="/" aria-label="Home">
+        <Link className="efme-logo" to="/" aria-label="Home">
           <img
             src="https://www.efilemadeeasy.com/wp-content/uploads/2019/06/headlogo.png"
             alt="eFileMadeEasy"
           />
-        </a>
+        </Link>
 
         <nav className="efme-links" aria-label="Primary">
-          <a href="#about">About Us</a>
-          <a href="#contact">Contact</a>
+          <Link to="/about">About Us</Link>
+          <Link to="/contact">Contact</Link>
           <a href="#faq">FAQ</a>
           <a href="#tutorials">Tutorials</a>
           <a href="#signup">Sign Up</a>
@@ -68,8 +69,8 @@ const Header = () => {
           ✕
         </button>
         <nav className="efme-drawer__links" aria-label="Mobile">
-          <a href="#about" onClick={() => setOpen(false)}>About Us</a>
-          <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
+          <Link to="/about" onClick={() => setOpen(false)}>About Us</Link>
+          <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link>
           <a href="#faq" onClick={() => setOpen(false)}>FAQ</a>
           <a href="#tutorials" onClick={() => setOpen(false)}>Tutorials</a>
           <a href="#signup" onClick={() => setOpen(false)}>Sign Up</a>

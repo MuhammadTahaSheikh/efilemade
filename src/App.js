@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box, Grid } from '@mui/material';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { 
   TopBar, 
   MenuBar, 
@@ -8,7 +9,9 @@ import {
   BottomSection,
   DetectedSplitModal,
   LandingPage,
-  SignIn
+  SignIn,
+  AboutUsAll,
+  Contact
 } from './components';
 import './App.css';
 
@@ -64,62 +67,79 @@ function App() {
     setCurrentView('landing');
   };
 
-  // Render different views based on current state
-  if (currentView === 'landing') {
-    return <LandingPage onEnterApp={handleGoToSignIn} />;
-  }
+  const handleGoToAboutUs = () => {
+    setCurrentView('aboutus');
+  };
 
+  const handleGoToContact = () => {
+    setCurrentView('contact');
+  };
+
+  // Render different views based on current state
   if (currentView === 'signin') {
     return <SignIn onSignIn={handleSignIn} onBackToLanding={handleBackToLanding} />;
   }
 
-  return (
-    <Box className="app-container">
-      {/* Top Bar */}
-      <TopBar user={user} onSignOut={handleSignOut} />
+  if (currentView === 'app') {
+    return (
+      <Box className="app-container">
+        {/* Top Bar */}
+        <TopBar user={user} onSignOut={handleSignOut} />
 
-      {/* Menu Bar */}
-      <MenuBar />
+        {/* Menu Bar */}
+        <MenuBar />
 
-      {/* Main Content Area */}
-      <Box className="main-content">
-        <Grid container spacing={2} className="content-grid">
-          {/* Left Column */}
-          <Grid item xs={4}>
-            <LeftColumn 
-              selectedEfiling={selectedEfiling}
-              setSelectedEfiling={setSelectedEfiling}
-              efilingList={efilingList}
-              onEFileClick={handleEFileClick}
-              selectedFile={selectedFile}
-            />
+        {/* Main Content Area */}
+        <Box className="main-content">
+          <Grid container spacing={2} className="content-grid">
+            {/* Left Column */}
+            <Grid item xs={4}>
+              <LeftColumn 
+                selectedEfiling={selectedEfiling}
+                setSelectedEfiling={setSelectedEfiling}
+                efilingList={efilingList}
+                onEFileClick={handleEFileClick}
+                selectedFile={selectedFile}
+              />
+            </Grid>
+
+            {/* Right Column */}
+            <Grid item xs={8}>
+              <ProcessQueueSection 
+                selectedFile={selectedFile}
+                setSelectedFile={setSelectedFile}
+                processQueue={processQueue}
+              />
+            </Grid>
           </Grid>
+        </Box>
 
-          {/* Right Column */}
-          <Grid item xs={8}>
-            <ProcessQueueSection 
-              selectedFile={selectedFile}
-              setSelectedFile={setSelectedFile}
-              processQueue={processQueue}
-            />
-          </Grid>
-        </Grid>
+        {/* Bottom Section */}
+        <BottomSection 
+          onFilesAdded={handleFilesAdded}
+          processQueue={processQueue}
+        />
+
+        {/* Detected Split Modal */}
+        <DetectedSplitModal
+          open={detectedSplitModalOpen}
+          onClose={() => setDetectedSplitModalOpen(false)}
+          onSelectOption={handleSplitOptionSelect}
+          selectedFile={selectedFile}
+        />
       </Box>
+    );
+  }
 
-      {/* Bottom Section */}
-      <BottomSection 
-        onFilesAdded={handleFilesAdded}
-        processQueue={processQueue}
-      />
-
-      {/* Detected Split Modal */}
-      <DetectedSplitModal
-        open={detectedSplitModalOpen}
-        onClose={() => setDetectedSplitModalOpen(false)}
-        onSelectOption={handleSplitOptionSelect}
-        selectedFile={selectedFile}
-      />
-    </Box>
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<LandingPage onEnterApp={handleGoToSignIn} />} />
+        <Route path="/about" element={<AboutUsAll />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Router>
   );
 }
 

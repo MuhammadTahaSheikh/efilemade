@@ -9,3 +9,5 @@ export { default as FileSelector } from './FileSelector';
 export { default as DetectedSplitModal } from './DetectedSplitModal';
 export { default as LandingPage } from './LandingPage';
 export { default as SignIn } from './SignIn';
+export { default as AboutUsAll } from './aboutUs/aboutUsAll';
+export { default as Contact } from './contact/contact';
